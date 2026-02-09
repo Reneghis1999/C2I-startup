@@ -1,10 +1,7 @@
-"use client"; // ← Important pour pouvoir utiliser useState et useEffect
-
+// layout.tsx - Server Component
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
-import { useState, useEffect } from "react";
-import Loader from "../components/Loader"; // ton composant loader
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,26 +9,49 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
+// Metadata global pour SEO
+export const metadata = {
+  title: "C2I - Communication, Informatique et Immobilier",
+  description:
+    "C2I accompagne les entreprises, entrepreneurs et particuliers avec des solutions modernes en communication, informatique et immobilier.",
+  keywords: "C2I, communication, informatique, immobilier, solutions digitales, transformation digitale",
+  authors: [{ name: "C2I", url: "https://c2i.com" }],
+  openGraph: {
+    title: "C2I - Communication, Informatique et Immobilier",
+    description:
+      "C2I accompagne les entreprises, entrepreneurs et particuliers avec des solutions modernes en communication, informatique et immobilier.",
+    url: "https://c2i.com",
+    siteName: "C2I",
+    images: [
+      {
+        url: "/images/Logo C2I .png",
+        width: 800,
+        height: 600,
+        alt: "Logo C2I",
+      },
+    ],
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "C2I - Communication, Informatique et Immobilier",
+    description:
+      "C2I accompagne les entreprises, entrepreneurs et particuliers avec des solutions modernes en communication, informatique et immobilier.",
+    images: ["/images/Logo C2I .png"],
+    creator: "@C2I",
+  },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Simule un chargement initial
-    const timer = setTimeout(() => setLoading(false), 1500); // 1.5s
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <html lang="fr" data-theme="light">
       <body className={`${poppins.variable} antialiased font-sans`}>
-        {loading ? (
-          <Loader /> // Affiche le loader
-        ) : (
-          <>
-            <Navbar />
-            <main>{children}</main>
-          </>
-        )}
+        {/* Navbar sur toutes les pages */}
+        <Navbar />
+        
+        {/* Contenu principal */}
+        <main>{children}</main>
       </body>
     </html>
   );
