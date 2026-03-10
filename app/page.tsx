@@ -4,15 +4,21 @@ import Aboutsection from "@/components/Aboutsection";;
 import Precontact from "@/components/Precontact";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Processsection from "@/components/Processsection";
+import C2isection from "@/components/C2isection";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
 
-      <Services />
+      <C2isection />
 
       <Aboutsection />
+
+      <Services />
+
+      <Processsection />
 
       <Precontact />
 

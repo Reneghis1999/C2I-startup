@@ -7,7 +7,9 @@ export default function ContactFormSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -73,22 +75,27 @@ export default function ContactFormSection() {
           </form>
         </div>
 
-        {/* Coordonnées à droite avec icônes */}
-        <div className="flex flex-col justify-center items-center text-center text-gray-700 text-lg space-y-6">
-          <h3 className="text-2xl md:text-3xl font-semibold uppercase mb-4">
+        {/* Coordonnées à droite bien alignées */}
+        <div className="flex flex-col justify-center text-gray-700 text-lg">
+          <h3 className="text-2xl md:text-3xl font-semibold uppercase mb-8">
             Nos coordonnées
           </h3>
-          <div className="flex items-center gap-3">
-            <FaEnvelope className="text-[#013220]" />
-            <span>contact@c2i.com</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <FaPhone className="text-[#013220]" />
-            <span>+228 90 00 00 00</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <FaMapMarkerAlt className="text-[#013220]" />
-            <span>Lomé, Togo</span>
+
+          <div className="space-y-6 max-w-sm">
+            <div className="flex items-start gap-4">
+              <FaEnvelope className="text-[#013220] mt-1" />
+              <span>contact@c2i.com</span>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <FaPhone className="text-[#013220] mt-1" />
+              <span>+228 90 00 00 00</span>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <FaMapMarkerAlt className="text-[#013220] mt-1" />
+              <span>Lomé, Togo</span>
+            </div>
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ export default function Navbar() {
     { name: "Accueil", id: "hero" },
     { name: "Services", id: "services" },
     { name: "À propos", id: "apropos" },
-    { name: "Réalisations", id: "realisations" },
+    { name: "Nos réalisations", id: "realisations" },
     { name: "Contact", id: "contact" },
   ];
 
@@ -25,9 +25,9 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > lastScrollY && window.scrollY > 100) {
-        setShow(false); // scroll down
+        setShow(false);
       } else {
-        setShow(true); // scroll up
+        setShow(true);
       }
       setLastScrollY(window.scrollY);
     };
@@ -37,11 +37,12 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`bg-white sticky top-0 z-50  transition-transform duration-300 ${
+      className={`bg-white sticky top-0 z-50 transition-transform duration-300 ${
         show ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-16">
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-16 relative">
+        
         {/* Logo */}
         <div className="flex items-center cursor-pointer">
           <Link href="#hero">
@@ -55,7 +56,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Desktop & Tablette Menu */}
+        {/* Desktop Menu */}
         <ul className="hidden sm:flex md:flex space-x-6 lg:space-x-8 font-medium">
           {links.map((link) => (
             <li
@@ -65,14 +66,16 @@ export default function Navbar() {
               onMouseEnter={(e) =>
                 (e.currentTarget.style.color = linkHoverYellow)
               }
-              onMouseLeave={(e) => (e.currentTarget.style.color = darkGreen)}
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.color = darkGreen)
+              }
             >
               <a href={`#${link.id}`}>{link.name}</a>
             </li>
           ))}
         </ul>
 
-        {/* CTA Desktop & Tablette */}
+        {/* CTA Desktop */}
         <div className="hidden sm:flex md:flex">
           <a
             href="#contact"
@@ -89,18 +92,40 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="sm:hidden flex items-center">
+        {/* Mobile Right Side (CTA + Menu Icon) */}
+        <div className="sm:hidden flex items-center space-x-3">
+          
+          {/* CTA Mobile visible */}
+          <a
+            href="#contact"
+            className="px-3 py-1.5 text-sm rounded text-white transition-colors"
+            style={{ backgroundColor: darkGreen }}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.backgroundColor = "#011a10")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.backgroundColor = darkGreen)
+            }
+          >
+            Devis
+          </a>
+
+          {/* Mobile Menu Button */}
           <button onClick={() => setOpen(!open)}>
-            {open ? <X size={28} /> : <Menu size={28} />}
+            {open ? <X size={26} /> : <Menu size={26} />}
           </button>
+        </div>
+
+        {/* Trait fin sous la navbar */}
+        <div className="absolute bottom-0 left-0 right-0 flex justify-center">
+          <div className="w-[calc(100%-6rem)] border-b border-gray-200"></div>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {open && (
         <div className="sm:hidden">
-          <ul className="bg-white shadow-md flex flex-col space-y-4 px-6 py-6 animate-slideDown">
+          <ul className="bg-white flex flex-col space-y-4 px-6 py-6 animate-slideDown border-t border-gray-200">
             {links.map((link) => (
               <li
                 key={link.name}
@@ -109,7 +134,9 @@ export default function Navbar() {
                 onMouseEnter={(e) =>
                   (e.currentTarget.style.color = linkHoverYellow)
                 }
-                onMouseLeave={(e) => (e.currentTarget.style.color = darkGreen)}
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.color = darkGreen)
+                }
               >
                 <a
                   href={`#${link.id}`}
@@ -119,22 +146,6 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="#contact"
-                className="w-full text-white px-4 py-2 rounded transition-colors block text-center"
-                style={{ backgroundColor: darkGreen }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.backgroundColor = "#011a10")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.backgroundColor = darkGreen)
-                }
-                onClick={() => setOpen(false)}
-              >
-                Demander un devis
-              </a>
-            </li>
           </ul>
         </div>
       )}
